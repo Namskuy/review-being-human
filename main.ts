@@ -27,6 +27,11 @@ if (LINE.includes("\n") || LINE.includes(".")) {
 if (!/one star ★$/.test(LINE)) {
   throw new Error("line must close with its star rating");
 }
+// The rating must be exactly one star glyph, part of the joke: a second
+// glyph (or a "★★★★★" tail) would change the rating the judge reads.
+if ((LINE.match(/★/g) || []).length !== 1) {
+  throw new Error("line must contain exactly one star glyph");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
